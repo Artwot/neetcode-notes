@@ -15,14 +15,22 @@ class DynamicArray:
         pass
 
     def pushback(self, n: int) -> None:
+        if self.length == self.capacity:
+            self.resize()
         last_index = self.length
         self.arr[last_index] = n
+        self.length += 1
 
     def popback(self) -> int:
         return 0
 
     def resize(self) -> None:
-        pass
+        array_values = self.arr
+        new_capacity = self.capacity * 2
+        self.capacity = new_capacity
+        self.arr = [0] * new_capacity
+        self.arr = array_values
+        self.length += 1
 
     def getSize(self) -> int:
         return 0
@@ -33,4 +41,8 @@ class DynamicArray:
 
 arr = DynamicArray(capacity=4)
 arr.pushback(n=8)
-print(arr.arr[0])
+arr.pushback(n=4)
+arr.pushback(n=7)
+arr.pushback(n=1)
+arr.pushback(n=2)
+print(arr.length)
