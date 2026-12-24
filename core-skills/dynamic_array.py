@@ -27,10 +27,11 @@ class DynamicArray:
     def resize(self) -> None:
         array_values = self.arr
         new_capacity = self.capacity * 2
+        new_array = [0] * new_capacity
+        for i in range(len(array_values)):
+            new_array[i] = array_values[i]
         self.capacity = new_capacity
-        self.arr = [0] * new_capacity
-        self.arr = array_values
-        self.length += 1
+        self.arr = new_array
 
     def getSize(self) -> int:
         return 0
